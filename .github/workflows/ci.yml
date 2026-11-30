@@ -23,6 +23,12 @@ jobs:
           ./bin/topic_tests
           ./bin/topic_timed_tests
           ./bin/wire_tests
+      - name: Bridge over the in-memory loopback transport (Task 4.2b)
+        # Egress and ingress in one process, no sockets: exact counters,
+        # malformed frames, sequence gaps, and a transport that fails.
+        run: |
+          cd tests
+          ./bin/bridge_tests
       - name: Jorvik profile and zero-heap check of the core (Task 3.4)
         # Builds src/ (no src/net/, no Beacon.Topic.Timed) and an instance of
         # Beacon.Topic under pragma Profile (Jorvik) with No_Allocators,

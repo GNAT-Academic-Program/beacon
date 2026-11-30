@@ -13,6 +13,7 @@
 --     Beacon.Wire      Beacon.Transport         frame header (rep clauses)   send/receive interface
 --                          |
 --                      Beacon.Transport.UDP     GNAT.Sockets multicast
+--                      Beacon.Transport.Loopback  in-memory frame queue, for tests
 --
 --  Design rule 1: a message type never crosses the public API as bytes.
 --  Bytes exist only inside Beacon.Wire and Beacon.Bridge, and only on

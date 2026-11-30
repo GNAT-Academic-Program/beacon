@@ -6,6 +6,19 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `Beacon.Transport.Loopback` (Task 4.2b): an in-memory transport for
+  use inside one process, mainly in tests. It is a generic, bounded queue
+  of frames (`Depth` frames). `Send` never blocks: when the queue is
+  full it drops the new frame and counts it in `Dropped_Frames`, as a
+  full socket buffer would. `Receive` waits up to its timeout.
+- `bridge_tests` (Task 4.2b): egress and ingress run over the loopback
+  in one process, with no sockets, so the bridge counters are checked
+  exactly. It covers malformed and foreign frames, sequence gaps, a
+  Reliable round trip, and a fault-injection transport that raises
+  `Socket_Error` on `Receive`. It runs in CI.
+
 ## [0.1.0-inproc] - 2026-11-18
 
 First tagged release: the in-process core, verified. It covers

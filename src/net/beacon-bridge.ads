@@ -60,11 +60,13 @@ package Beacon.Bridge is
 
    procedure Stop;
 
-   --  Frames received with a bad status or a foreign Topic_Id.
+   --  Frames received with a bad status or a foreign Topic_Id, or whose
+   --  payload Deserialize refused.
    function Rejected_Frames return Natural;
 
-   --  Ingress frames whose Sequence was not previous + 1. This is the
-   --  "how lossy is UDP really" number for the report.
+   --  Ingress frames whose Sequence was not previous + 1, where previous
+   --  is the last frame with a good status and this Topic_Id. This is
+   --  the "how lossy is UDP really" number for the report.
    function Sequence_Gaps return Natural;
 
 end Beacon.Bridge;

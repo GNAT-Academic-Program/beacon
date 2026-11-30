@@ -1,8 +1,8 @@
 --  Beacon.Transport: how a frame leaves and enters the process.
 --
---  Beacon.Bridge talks to this interface. The only implementation in
---  scope is UDP multicast (Beacon.Transport.UDP). A loopback in-memory
---  transport is a good first thing to write for tests.
+--  Beacon.Bridge talks to this interface. Two implementations: UDP
+--  multicast between processes (Beacon.Transport.UDP), and an in-memory
+--  frame queue inside one process, for tests (Beacon.Transport.Loopback).
 
 with Beacon.Wire;
 

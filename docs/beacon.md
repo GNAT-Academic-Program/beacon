@@ -203,7 +203,7 @@
   * **Costs Associated:** \$0.
   * **Predecessors & Successors:**
     * *Predecessors:* Task 3.6, Milestone 2.
-    * *Successors:* Task 4.2, Task 4.2b, Task 4.3.
+    * *Successors:* Task 4.2, Task 4.3.
   * **⚠ Code Review Changes Required (11/06/2026):**
     * `Beacon.Wire.Header` reports `Alignment = 4`, but it is overlaid on `Byte_Array` slices that can start at any byte. It works on x86, but it is not portable to targets that require aligned access.
       * *Fix:* add `Alignment => 1` to `Header` (and to `Telemetry.Reading` in the demo codec if it reports more than 1), then confirm that `Header'Size` is still 112.
@@ -224,12 +224,12 @@
     * a `Telemetry.Codecs` round trip, and rejection when `'Valid_Scalars` fails.
 
 * **Task 4.2b: In-Memory Loopback Transport & Bridge Tests**
-  * **Lead Engineer:** Ryan Tomasko (Security & Validation Engineer)
+  * **Lead Engineer:** Hovan Hodges (Core Systems Engineer), reassigned from Ryan Tomasko in the Week 11 status report.
   * **Resources Required:** [`src/net/beacon-transport.ads`](../src/net/beacon-transport.ads); [`src/net/beacon-bridge.adb`](../src/net/beacon-bridge.adb); [`tests/src/`](../tests/src); Visual Studio Code.
   * **Time Needed:** 10 hours | **Duration:** 1 week (Nov 23 – Nov 29, 2026).
   * **Costs Associated:** \$0.
   * **Predecessors & Successors:**
-    * *Predecessors:* Task 4.1.
+    * *Predecessors:* Task 3.7. (Task 4.1 until 11/30/2026. The loopback carries frames as bytes and never reads the header, and the bridge tests need only the Task 3.7 registration fix.)
     * *Successors:* Task 4.4.
   * **Added 11/06/2026 from the code review** (item U-4 in [`UNSCHEDULED_CHANGES_REPORT.md`](UNSCHEDULED_CHANGES_REPORT.md)):
     * Add `Beacon.Transport.Loopback`: a bounded in-memory frame queue that implements `Send` and `Receive (Timeout)`, so bridge tests do not depend on UDP multicast.
@@ -357,9 +357,9 @@
 | | Task 3.6 | Tag In-Process Release v0.1.0-inproc | Hovan Hodges / Team | 14 hrs | Nov 16 – Nov 22 | Task 3.5, 3.7 | Task 4.1, M2 |
 | | Task 3.7 | Subscriber Lifecycle & Registry Lockdown | Hovan Hodges | 12 hrs | Nov 16 – Nov 22 | Task 3.4 | Task 3.6, 4.4 |
 | | **Milestone 2** | **In-Process Backend Demo** | **Full Team** | **4 hrs** | **Nov 16 – Nov 22** | **Task 3.5, 3.6** | **Task 4.1** |
-| **Phase 4** | Task 4.1 | Wire Header Representation Clauses Layout | Praise Jibunor | 18 hrs | Nov 23 – Nov 29 | Task 3.6, M2 | Task 4.2, 4.2b, 4.3 |
+| **Phase 4** | Task 4.1 | Wire Header Representation Clauses Layout | Praise Jibunor | 18 hrs | Nov 23 – Nov 29 | Task 3.6, M2 | Task 4.2, 4.3 |
 | | Task 4.2 | Wire Framing & CRC-32 Unit Test Suite | Ryan Tomasko | 16 hrs | Nov 23 – Nov 29 | Task 4.1 | Task 4.3 |
-| | Task 4.2b | In-Memory Loopback Transport & Bridge Tests | Ryan Tomasko | 10 hrs | Nov 23 – Nov 29 | Task 4.1 | Task 4.4 |
+| | Task 4.2b | In-Memory Loopback Transport & Bridge Tests | Hovan Hodges | 10 hrs | Nov 23 – Nov 29 | Task 3.7 | Task 4.4 |
 | | Task 4.3 | GNAT.Sockets UDP Multicast Transport Tuning | Praise Jibunor | 16 hrs | Nov 30 – Dec 06 | Task 4.1, 4.2 | Task 4.4 |
 | | Task 4.4 | Bridge Egress & Ingress Task Integration | Praise Jibunor & Hovan Hodges | 18 hrs | Nov 30 – Dec 06 | Task 3.7, 4.2b, 4.3 | Task 4.5 |
 | | Task 4.5 | Implement Cross-Process UDP Publish-Receive | Praise Jibunor | 18 hrs | Dec 07 – Dec 13 | Task 4.4 | Task 4.6, M3 |

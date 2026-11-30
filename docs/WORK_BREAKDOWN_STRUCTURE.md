@@ -230,7 +230,7 @@ flowchart LR
   * **Costs Associated:** \$0.
   * **Predecessors & Successors:**
     * *Predecessors:* Task 3.6, Milestone 2.
-    * *Successors:* Task 4.2, Task 4.2b, Task 4.3.
+    * *Successors:* Task 4.2, Task 4.3.
   * **⚠ Code Review Changes Required (11/06/2026):**
     * `Beacon.Wire.Header` reports `Alignment = 4`, but it is overlaid on `Byte_Array` slices that can start at any byte. It works on x86, but it is not portable to targets that require aligned access.
       * *Fix:* add `Alignment => 1` to `Header` (and to `Telemetry.Reading` in the demo codec if it reports more than 1), then confirm that `Header'Size` is still 112.
@@ -252,13 +252,13 @@ flowchart LR
     * a `Telemetry.Codecs` round trip, and rejection when `'Valid_Scalars` fails.
 
 * **Task 4.2b: In-Memory Loopback Transport & Bridge Tests**
-  * **Lead Engineer:** Ryan Tomasko (Security & Validation Engineer)
-  * **Description:** Build an in-memory loopback transport and a single-process bridge test suite, so bridge behaviour and counters can be checked deterministically without UDP multicast.
+  * **Lead Engineer:** Hovan Hodges (Core Systems Engineer), reassigned from Ryan Tomasko in the Week 11 status report.
+  * **Description:** Build an in-memory loopback transport and a single-process bridge test suite, so bridge behaviour and counters can be checked deterministically without UDP multicast. **Complete (11/30/2026):** [`src/net/beacon-transport-loopback.ads`](../src/net/beacon-transport-loopback.ads) is a generic bounded frame queue of `Depth` frames. `Send` never blocks: a full queue drops the new frame and counts it in `Dropped_Frames`. [`tests/src/bridge_tests.adb`](../tests/src/bridge_tests.adb) runs 36 checks in CI: the loopback itself, egress alone, ingress fed good and malformed frames (exactly 4 rejected frames and 1 sequence gap), a Reliable round trip of 50 messages, and ingress over a fault-injection transport that raises `Socket_Error` on `Receive`. Three bugs seeded in `beacon-bridge.adb` were each caught. The bridge code is unchanged; its fixes are Task 4.4.
   * **Resources Required:** [`src/net/beacon-transport.ads`](../src/net/beacon-transport.ads); [`src/net/beacon-bridge.adb`](../src/net/beacon-bridge.adb); [`tests/src/`](../tests/src); Visual Studio Code.
   * **Time Needed:** 10 hours | **Duration:** 1 week (Nov 23 – Nov 29, 2026).
   * **Costs Associated:** \$0.
   * **Predecessors & Successors:**
-    * *Predecessors:* Task 4.1.
+    * *Predecessors:* Task 3.7. (Task 4.1 until 11/30/2026. The loopback carries frames as bytes and never reads the header, and the bridge tests need only the Task 3.7 registration fix.)
     * *Successors:* Task 4.4.
   * **Added 11/06/2026 from the code review** (item U-4 in [`UNSCHEDULED_CHANGES_REPORT.md`](UNSCHEDULED_CHANGES_REPORT.md)):
     * Add `Beacon.Transport.Loopback`: a bounded in-memory frame queue that implements `Send` and `Receive (Timeout)`, so bridge tests do not depend on UDP multicast.
@@ -396,7 +396,7 @@ flowchart LR
 | **P3** | **M2** | **In-Process Backend Demo** | **Team (All)** | **4** | **2026-11-16** | **2026-11-22** | **Task 3.5, Task 3.6** |
 | **P4** | **Task 4.1** | Wire Header Representation Clauses | Praise Jibunor | 18 | 2026-11-23 | 2026-11-29 | Task 3.6, M2 |
 | **P4** | **Task 4.2** | Wire Framing & CRC-32 Unit Tests | Ryan Tomasko | 16 | 2026-11-23 | 2026-11-29 | Task 4.1 |
-| **P4** | **Task 4.2b** | In-Memory Loopback Transport & Bridge Tests | Ryan Tomasko | 10 | 2026-11-23 | 2026-11-29 | Task 4.1 |
+| **P4** | **Task 4.2b** | In-Memory Loopback Transport & Bridge Tests | Hovan Hodges | 10 | 2026-11-23 | 2026-11-29 | Task 3.7 |
 | **P4** | **Task 4.3** | UDP Multicast Transport Tuning | Praise Jibunor | 16 | 2026-11-30 | 2026-12-06 | Task 4.1, Task 4.2 |
 | **P4** | **Task 4.4** | Bridge Egress & Ingress Task Integration | Praise Jibunor & Hovan Hodges | 18 | 2026-11-30 | 2026-12-06 | Task 3.7, Task 4.2b, Task 4.3 |
 | **P4** | **Task 4.5** | Cross-Process UDP Publish-Receive | Praise Jibunor | 18 | 2026-12-07 | 2026-12-13 | Task 4.4 |

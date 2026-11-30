@@ -114,10 +114,16 @@ writing that down properly.
 ## Transport
 
 `Transport` is a limited interface with `Send` and `Receive (Timeout)`.
-UDP is the one implementation. Conversion between `Wire.Byte_Array`
-and `Stream_Element_Array` is an `Unchecked_Conversion` on same-sized
-arrays, in one place. A loopback in-memory transport for tests is a
-good first addition; a serial one is milestone 5.
+UDP multicast is the one network implementation. In UDP, conversion
+between `Wire.Byte_Array` and `Stream_Element_Array` is an
+`Unchecked_Conversion` on same-sized arrays, in one place. A serial
+transport is milestone 5.
+
+`Beacon.Transport.Loopback` is a bounded in-memory frame queue for
+one process (Task 4.2b). `bridge_tests` runs egress and ingress over
+it, so the bridge counters are exact and need no sockets. A full
+loopback drops the new frame and counts it, as a full socket buffer
+would; `Send` never blocks.
 
 ## Codecs
 
