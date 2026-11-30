@@ -194,12 +194,14 @@
 
 ---
 
-### Phase 4: Wire Protocol & UDP Prototype (Weeks 12–14: Nov 23 – Dec 13, 2026)
+### Phase 4: Wire Protocol & UDP Prototype (Weeks 13–15: Nov 30 – Dec 20, 2026)
+
+**Schedule change (11/30/2026):** Week 12 (Nov 23 – Nov 29) was the Thanksgiving break, so every Phase 4 task and Milestone 3 moved one week later. Tasks 5.1 and 5.2 moved to Spring 2027 and will be scheduled in the end-of-fall re-plan. Design Review 2 stays on Dec 18.
 
 * **Task 4.1: Wire Header Representation Clauses Layout**
   * **Lead Engineer:** Praise Jibunor (Network Systems Engineer)
   * **Resources Required:** System package endianness constants; IEEE 802.3 CRC-32 specification; [`src/net/beacon-wire.ads`](../src/net/beacon-wire.ads); Visual Studio Code.
-  * **Time Needed:** 18 hours | **Duration:** 1 week (Nov 23 – Nov 29, 2026).
+  * **Time Needed:** 18 hours | **Duration:** 1 week (Nov 30 – Dec 06, 2026).
   * **Costs Associated:** \$0.
   * **Predecessors & Successors:**
     * *Predecessors:* Task 3.6, Milestone 2.
@@ -211,7 +213,7 @@
 * **Task 4.2: Wire Framing & CRC-32 Unit Test Suite**
   * **Lead Engineer:** Ryan Tomasko (Security & Validation Engineer)
   * **Resources Required:** Automated test runner; CRC test vectors; [`tests/src/wire_tests.adb`](../tests/src/wire_tests.adb); Visual Studio Code.
-  * **Time Needed:** 16 hours | **Duration:** 1 week (Nov 23 – Nov 29, 2026).
+  * **Time Needed:** 16 hours | **Duration:** 1 week (Nov 30 – Dec 06, 2026).
   * **Costs Associated:** \$0.
   * **Predecessors & Successors:**
     * *Predecessors:* Task 4.1.
@@ -226,7 +228,7 @@
 * **Task 4.2b: In-Memory Loopback Transport & Bridge Tests**
   * **Lead Engineer:** Hovan Hodges (Core Systems Engineer), reassigned from Ryan Tomasko in the Week 11 status report.
   * **Resources Required:** [`src/net/beacon-transport.ads`](../src/net/beacon-transport.ads); [`src/net/beacon-bridge.adb`](../src/net/beacon-bridge.adb); [`tests/src/`](../tests/src); Visual Studio Code.
-  * **Time Needed:** 10 hours | **Duration:** 1 week (Nov 23 – Nov 29, 2026).
+  * **Time Needed:** 10 hours | **Duration:** 1 week (Nov 30 – Dec 06, 2026).
   * **Costs Associated:** \$0.
   * **Predecessors & Successors:**
     * *Predecessors:* Task 3.7. (Task 4.1 until 11/30/2026. The loopback carries frames as bytes and never reads the header, and the bridge tests need only the Task 3.7 registration fix.)
@@ -239,7 +241,7 @@
 * **Task 4.3: GNAT.Sockets UDP Multicast Transport Tuning**
   * **Lead Engineer:** Praise Jibunor (Network Systems Engineer)
   * **Resources Required:** `GNAT.Sockets` package; local loopback multicast routing; [`src/net/beacon-transport-udp.adb`](../src/net/beacon-transport-udp.adb); Visual Studio Code.
-  * **Time Needed:** 16 hours | **Duration:** 1 week (Nov 30 – Dec 06, 2026).
+  * **Time Needed:** 16 hours | **Duration:** 1 week (Dec 07 – Dec 13, 2026).
   * **Costs Associated:** \$0.
   * **Predecessors & Successors:**
     * *Predecessors:* Task 4.1, Task 4.2.
@@ -253,7 +255,7 @@
 * **Task 4.4: Bridge Egress & Ingress Task Integration**
   * **Lead Engineer:** Praise Jibunor (Network Systems Engineer) & Hovan Hodges (Core Systems Engineer)
   * **Resources Required:** Ada tasking runtime; [`src/net/beacon-bridge.ads`](../src/net/beacon-bridge.ads) and [`src/net/beacon-bridge.adb`](../src/net/beacon-bridge.adb); Visual Studio Code.
-  * **Time Needed:** 18 hours | **Duration:** 1 week (Nov 30 – Dec 06, 2026).
+  * **Time Needed:** 18 hours | **Duration:** 1 week (Dec 07 – Dec 13, 2026).
   * **Costs Associated:** \$0.
   * **Predecessors & Successors:**
     * *Predecessors:* Task 3.7, Task 4.2b, Task 4.3.
@@ -278,7 +280,7 @@
 * **Task 4.5: Implement Cross-Process UDP Publish-Receive**
   * **Lead Engineer:** Praise Jibunor (Network Systems Engineer)
   * **Resources Required:** 2 terminal processes on host; [`demo/src/net_publisher.adb`](../demo/src/net_publisher.adb) and [`demo/src/net_subscriber.adb`](../demo/src/net_subscriber.adb); Visual Studio Code.
-  * **Time Needed:** 18 hours | **Duration:** 1 week (Dec 07 – Dec 13, 2026).
+  * **Time Needed:** 18 hours | **Duration:** 1 week (Dec 14 – Dec 20, 2026).
   * **Costs Associated:** \$0.
   * **Predecessors & Successors:**
     * *Predecessors:* Task 4.4.
@@ -287,7 +289,7 @@
 * **Task 4.6: Headless Cross-Process CI Verification Test**
   * **Lead Engineer:** Ryan Tomasko (Security & Validation Engineer)
   * **Resources Required:** GitHub Actions Ubuntu/Windows runners; bash/PowerShell automation scripts; [`.github/workflows/ci.yml`](../.github/workflows/ci.yml); Visual Studio Code.
-  * **Time Needed:** 16 hours | **Duration:** 1 week (Dec 07 – Dec 13, 2026).
+  * **Time Needed:** 16 hours | **Duration:** 1 week (Dec 14 – Dec 20, 2026).
   * **Costs Associated:** \$0.
   * **Predecessors & Successors:**
     * *Predecessors:* Task 4.5.
@@ -297,20 +299,20 @@
 * **Milestone 3: Cross-Process UDP Demo**
   * **Lead Engineer:** Full Team
   * **Resources Required:** Visual Studio Code; Google Meet.
-  * **Time Needed:** 6 hours | **Duration:** 1 week (Dec 07 – Dec 13, 2026).
+  * **Time Needed:** 6 hours | **Duration:** 1 week (Dec 14 – Dec 20, 2026).
   * **Costs Associated:** \$0.
   * **Predecessors & Successors:**
     * *Predecessors:* Task 4.5, Task 4.6.
-    * *Successors:* Task 5.1, Milestone 4.
+    * *Successors:* Task 5.1 (Spring 2027).
 
 ---
 
-### Phase 5: Serial Transport & Fall Finish (Week 15: Dec 14 – Dec 20, 2026)
+### Phase 5: Serial Transport & Fall Finish (Week 15: Dec 14 – Dec 18, 2026; serial transport in Spring 2027)
 
 * **Task 5.1: Serial Transport Architecture & Stream Framing**
   * **Lead Engineer:** Praise Jibunor (Network Systems Engineer)
   * **Resources Required:** COBS/SLIP framing algorithms; serial interface specifications; [`src/net/`](../src/net); Visual Studio Code.
-  * **Time Needed:** 22 hours | **Duration:** 1 week (Dec 14 – Dec 20, 2026).
+  * **Time Needed:** 22 hours | **Duration:** 1 week in Spring 2027, dated in the end-of-fall re-plan (was Dec 14 – Dec 20, 2026; moved 11/30/2026).
   * **Costs Associated:** \$0.
   * **Predecessors & Successors:**
     * *Predecessors:* Task 4.6, Milestone 3.
@@ -319,7 +321,7 @@
 * **Task 5.2: Serial Virtual Port Loopback & Recovery Tests**
   * **Lead Engineer:** Ryan Tomasko (Security & Validation Engineer) & Praise Jibunor (Network Systems Engineer)
   * **Resources Required:** Virtual serial port emulator (`socat` / `com0com`); noise injection harness.
-  * **Time Needed:** 18 hours | **Duration:** 1 week (Dec 14 – Dec 20, 2026).
+  * **Time Needed:** 18 hours | **Duration:** 1 week in Spring 2027, dated in the end-of-fall re-plan (was Dec 14 – Dec 20, 2026; moved 11/30/2026).
   * **Costs Associated:** \$0.
   * **Predecessors & Successors:**
     * *Predecessors:* Task 5.1.
@@ -331,9 +333,9 @@
   * **Time Needed:** 8 hours | **Duration:** 4 days (Dec 14 – Dec 18, 2026).
   * **Costs Associated:** \$0.
   * **Predecessors & Successors:**
-    * *Predecessors:* Milestone 3.
+    * *Predecessors:* Task 4.4.
     * *Successors:* Spring Semester (Phase 6: SPARK Silver Proof & Alire Distribution).
-  * **Schedule note (11/06/2026):** the presentation on Dec 18 comes before Tasks 5.1 and 5.2 end on Dec 20, so it follows Milestone 3 and presents the serial transport as work in progress.
+  * **Schedule note (11/30/2026, replaces the 11/06 note):** Milestone 3 now ends on Dec 20, two days after this presentation, so Milestone 4 follows Task 4.4. It presents the UDP work (Tasks 4.5 and 4.6) as it stands on Dec 18, and the serial transport as planned for spring.
 
 ---
 
@@ -357,14 +359,14 @@
 | | Task 3.6 | Tag In-Process Release v0.1.0-inproc | Hovan Hodges / Team | 14 hrs | Nov 16 – Nov 22 | Task 3.5, 3.7 | Task 4.1, M2 |
 | | Task 3.7 | Subscriber Lifecycle & Registry Lockdown | Hovan Hodges | 12 hrs | Nov 16 – Nov 22 | Task 3.4 | Task 3.6, 4.4 |
 | | **Milestone 2** | **In-Process Backend Demo** | **Full Team** | **4 hrs** | **Nov 16 – Nov 22** | **Task 3.5, 3.6** | **Task 4.1** |
-| **Phase 4** | Task 4.1 | Wire Header Representation Clauses Layout | Praise Jibunor | 18 hrs | Nov 23 – Nov 29 | Task 3.6, M2 | Task 4.2, 4.3 |
-| | Task 4.2 | Wire Framing & CRC-32 Unit Test Suite | Ryan Tomasko | 16 hrs | Nov 23 – Nov 29 | Task 4.1 | Task 4.3 |
-| | Task 4.2b | In-Memory Loopback Transport & Bridge Tests | Hovan Hodges | 10 hrs | Nov 23 – Nov 29 | Task 3.7 | Task 4.4 |
-| | Task 4.3 | GNAT.Sockets UDP Multicast Transport Tuning | Praise Jibunor | 16 hrs | Nov 30 – Dec 06 | Task 4.1, 4.2 | Task 4.4 |
-| | Task 4.4 | Bridge Egress & Ingress Task Integration | Praise Jibunor & Hovan Hodges | 18 hrs | Nov 30 – Dec 06 | Task 3.7, 4.2b, 4.3 | Task 4.5 |
-| | Task 4.5 | Implement Cross-Process UDP Publish-Receive | Praise Jibunor | 18 hrs | Dec 07 – Dec 13 | Task 4.4 | Task 4.6, M3 |
-| | Task 4.6 | Headless Cross-Process CI Verification Test | Ryan Tomasko | 16 hrs | Dec 07 – Dec 13 | Task 4.5 | Task 5.1, M3 |
-| | **Milestone 3** | **Cross-Process UDP Demo** | **Full Team** | **6 hrs** | **Dec 07 – Dec 13** | **Task 4.5, Task 4.6** | **Task 5.1, M4** |
-| **Phase 5** | Task 5.1 | Serial Transport Architecture & Stream Framing | Praise Jibunor | 22 hrs | Dec 14 – Dec 20 | Task 4.6, M3 | Task 5.2 |
-| | Task 5.2 | Serial Virtual Port Loopback & Recovery Tests | Ryan Tomasko & Praise Jibunor | 18 hrs | Dec 14 – Dec 20 | Task 5.1 | Spring 2027 |
-| | **Milestone 4** | **Design Review Presentation 2** | **Full Team** | **8 hrs** | **Dec 14 – Dec 18** | **M3** | **Spring 2027** |
+| **Phase 4** | Task 4.1 | Wire Header Representation Clauses Layout | Praise Jibunor | 18 hrs | Nov 30 – Dec 06 | Task 3.6, M2 | Task 4.2, 4.3 |
+| | Task 4.2 | Wire Framing & CRC-32 Unit Test Suite | Ryan Tomasko | 16 hrs | Nov 30 – Dec 06 | Task 4.1 | Task 4.3 |
+| | Task 4.2b | In-Memory Loopback Transport & Bridge Tests | Hovan Hodges | 10 hrs | Nov 30 – Dec 06 | Task 3.7 | Task 4.4 |
+| | Task 4.3 | GNAT.Sockets UDP Multicast Transport Tuning | Praise Jibunor | 16 hrs | Dec 07 – Dec 13 | Task 4.1, 4.2 | Task 4.4 |
+| | Task 4.4 | Bridge Egress & Ingress Task Integration | Praise Jibunor & Hovan Hodges | 18 hrs | Dec 07 – Dec 13 | Task 3.7, 4.2b, 4.3 | Task 4.5 |
+| | Task 4.5 | Implement Cross-Process UDP Publish-Receive | Praise Jibunor | 18 hrs | Dec 14 – Dec 20 | Task 4.4 | Task 4.6, M3 |
+| | Task 4.6 | Headless Cross-Process CI Verification Test | Ryan Tomasko | 16 hrs | Dec 14 – Dec 20 | Task 4.5 | Task 5.1, M3 |
+| | **Milestone 3** | **Cross-Process UDP Demo** | **Full Team** | **6 hrs** | **Dec 14 – Dec 20** | **Task 4.5, Task 4.6** | **Task 5.1 (Spring 2027)** |
+| **Phase 5** | Task 5.1 | Serial Transport Architecture & Stream Framing | Praise Jibunor | 22 hrs | Spring 2027 (re-plan) | Task 4.6, M3 | Task 5.2 |
+| | Task 5.2 | Serial Virtual Port Loopback & Recovery Tests | Ryan Tomasko & Praise Jibunor | 18 hrs | Spring 2027 (re-plan) | Task 5.1 | Spring 2027 |
+| | **Milestone 4** | **Design Review Presentation 2** | **Full Team** | **8 hrs** | **Dec 14 – Dec 18** | **Task 4.4** | **Spring 2027** |

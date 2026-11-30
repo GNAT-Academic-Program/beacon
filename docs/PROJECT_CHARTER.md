@@ -2,7 +2,7 @@
 # BEACON: Typed Publish-Subscribe Messaging Library in Ada
 ## Project Charter
 
-**Version:** 1.11  
+**Version:** 1.12  
 **Date:** October 4, 2026  
 **Course:** STG-455: Capstone Project I  
 **Institution:** Grand Canyon University (GCU)  
@@ -19,6 +19,7 @@
 | 10/04/2026 | 1.00 | Initial Project Charter Creation | H. Hodges, R. Tomasko, P. Jibunor |
 | 10/28/2026 | 1.10 | Team Consolidation (Ryan Tomasko assumes all Validation Engineer duties) | H. Hodges, R. Tomasko, P. Jibunor |
 | 11/06/2026 | 1.11 | Milestone schedule aligned with the Work Breakdown Structure (28 weeks, Milestones 1–8); configurable `Try_Publish` formally deferred | H. Hodges, R. Tomasko, P. Jibunor |
+| 11/30/2026 | 1.12 | Week 12 marked as the Thanksgiving break: Phase 4 and Milestone 3 moved one week later (Milestone 3 on Dec 20); serial transport (Tasks 5.1 and 5.2) moved to Spring 2027; Design Review 2 stays on Dec 18 | H. Hodges |
 
 ---
 
@@ -128,8 +129,9 @@ The schedule below follows the [Work Breakdown Structure](WORK_BREAKDOWN_STRUCTU
 | **Weeks 1–6 (Sep 07 – Oct 18): Environment Setup & Design Decisions** | • Toolchain setup and build verification (Alire, GNAT 2022).<br>• Audit of the seed repository.<br>• Open design decisions resolved with stakeholders (Oct 14–15). |
 | **Weeks 7–8 (Oct 19 – Nov 01): Timed Receive & Design Review 1** | • Timed `Receive` with unit tests.<br>• Protected queue entry barriers hardened with the Ceiling Priority Protocol; multi-task blocking-publish test.<br>• **Milestone 1:** Design Review Presentation 1 (Oct 22). |
 | **Weeks 9–11 (Nov 02 – Nov 22): In-Process Soak & Demo Release** | • Drop-oldest ring buffer verified (GNATprove proof of `Beacon.Queue`) and property tests.<br>• Multi-task soak test; zero-heap and Jorvik profile audit; subscriber lifecycle and registry lockdown.<br>• **Milestone 2:** In-process backend demo and `v0.1.0-inproc` release (Nov 22). |
-| **Weeks 12–14 (Nov 23 – Dec 13): Wire Protocol & UDP Prototype** | • 14-byte representation-claused wire header with CRC-32 tests; loopback transport and bridge tests.<br>• UDP multicast transport and bridge tasks; first cross-process publish and receive with headless CI.<br>• **Milestone 3:** Cross-process UDP demo (Dec 13). |
-| **Week 15 (Dec 14 – Dec 20): Serial Transport & Fall Finish** | • Serial transport architecture with stream framing; virtual-port loopback tests.<br>• **Milestone 4:** Design Review Presentation 2 (Dec 18). |
+| **Week 12 (Nov 23 – Nov 29): Thanksgiving Break** | • No scheduled work. Phase 4 starts one week later (schedule change of 11/30/2026). |
+| **Weeks 13–15 (Nov 30 – Dec 20): Wire Protocol & UDP Prototype** | • 14-byte representation-claused wire header with CRC-32 tests; loopback transport and bridge tests.<br>• UDP multicast transport and bridge tasks; first cross-process publish and receive with headless CI.<br>• **Milestone 3:** Cross-process UDP demo (Dec 20). |
+| **Week 15 (Dec 14 – Dec 18): Fall Finish** | • **Milestone 4:** Design Review Presentation 2 (Dec 18), presenting the UDP work as it stands that day.<br>• The serial transport (Tasks 5.1 and 5.2) moved to Spring 2027 and is scheduled in the end-of-fall re-plan. |
 | **Weeks 16–19 (Jan 04 – Jan 31): Distributed Demo & Hardening** | • Multi-publisher sequence-gap tracking; distributed sensor nodes and ground station dashboard.<br>• Cross-platform builds; dynamic UDP/serial transport switch; multi-node soak test.<br>• **Milestone 5:** Full distributed system signoff (Jan 31). |
 | **Weeks 20–25 (Feb 01 – Mar 14): SPARK Proof & Development Finish** | • SPARK proof work on `Beacon.Queue` (Silver completed early in Week 9; this block is re-planned at the end of fall).<br>• Node failover and reconnect hardening; memory and zero-leak profiling; feature freeze.<br>• **Milestone 6:** Pre-spring break code freeze (Mar 14). |
 | **Week 26 (Mar 22 – Mar 28): Benchmarking & Loss Profiling** | • Latency and jitter microbenchmarks; physical LAN multicast loss profiling; protected queue lock contention analysis. |

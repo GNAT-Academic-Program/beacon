@@ -31,19 +31,20 @@ gantt
     Subscriber Lifecycle & Registry Lockdown       :p3_7, 2026-11-16, 7d
     Milestone 2 - In-Process Backend Demo          :milestone, m2, 2026-11-22, 0d
 
-    section P4: Wire Protocol & UDP Prototype (Nov 23 - Dec 13)
-    Wire Header Representation Clauses Layout      :p4_1, 2026-11-23, 7d
-    Wire Framing & CRC-32 Unit Test Suite          :p4_2, 2026-11-23, 7d
-    Loopback Transport & Bridge Tests              :p4_2b, 2026-11-23, 7d
-    GNAT.Sockets UDP Multicast Transport Tuning    :p4_3, 2026-11-30, 7d
-    Bridge Egress & Ingress Task Integration       :p4_4, 2026-11-30, 7d
-    Implement Cross-Process UDP Publish-Receive    :p4_5, 2026-12-07, 7d
-    Headless Cross-Process CI Verification Test    :p4_6, 2026-12-07, 7d
-    Milestone 3 - Cross-Process UDP Demo           :milestone, m3, 2026-12-13, 0d
+    %% Week 12 (Nov 23 - Nov 29) was the Thanksgiving break: Phase 4 moved one week later (11/30/2026).
+    section P4: Wire Protocol & UDP Prototype (Nov 30 - Dec 20)
+    Wire Header Representation Clauses Layout      :p4_1, 2026-11-30, 7d
+    Wire Framing & CRC-32 Unit Test Suite          :p4_2, 2026-11-30, 7d
+    Loopback Transport & Bridge Tests              :done, p4_2b, 2026-11-30, 7d
+    GNAT.Sockets UDP Multicast Transport Tuning    :p4_3, 2026-12-07, 7d
+    Bridge Egress & Ingress Task Integration       :p4_4, 2026-12-07, 7d
+    Implement Cross-Process UDP Publish-Receive    :p4_5, 2026-12-14, 7d
+    Headless Cross-Process CI Verification Test    :p4_6, 2026-12-14, 7d
+    Milestone 3 - Cross-Process UDP Demo           :milestone, m3, 2026-12-20, 0d
 
-    section P5: Serial Transport & Fall Finish (Dec 14 - Dec 20)
-    Serial Transport Architecture & Stream Framing :p5_1, 2026-12-14, 7d
-    Serial Virtual Port Loopback & Recovery Tests  :p5_2, 2026-12-14, 7d
+    %% Tasks 5.1 and 5.2 (serial transport) moved to Spring 2027 on 11/30/2026.
+    %% They are dated in the end-of-fall re-plan, with the P6.2 re-scope.
+    section P5: Fall Finish (Dec 14 - Dec 18)
     Milestone 4 - Design Review Presentation 2     :milestone, m4, 2026-12-18, 0d
 
     %% =========================================================================

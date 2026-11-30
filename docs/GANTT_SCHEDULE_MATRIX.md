@@ -31,17 +31,20 @@
 | | Tag In-Process Release v0.1.0-inproc | | | | | | | | | | | █ | | | | |
 | | Subscriber Lifecycle & Registry Lockdown | | | | | | | | | | | █ | | | | |
 | | **Milestone 2 - In-Process Backend Demo** | | | | | | | | | | | ★ | | | | |
-| **P4: Wire Protocol & UDP Prototype** *(Yellow)* | Wire Header Representation Clauses Layout | | | | | | | | | | | | █ | | | |
-| | Wire Framing & CRC-32 Unit Test Suite | | | | | | | | | | | | █ | | | |
-| | Loopback Transport & Bridge Tests | | | | | | | | | | | | █ | | | |
-| | GNAT.Sockets UDP Multicast Transport Tuning | | | | | | | | | | | | | █ | | |
-| | Bridge Egress & Ingress Task Integration | | | | | | | | | | | | | █ | | |
-| | Implement Cross-Process UDP Publish-Receive | | | | | | | | | | | | | | █ | |
-| | Headless Cross-Process CI Verification Test | | | | | | | | | | | | | | █ | |
-| | **Milestone 3 - Cross-Process UDP Demo** | | | | | | | | | | | | | | ★ | |
-| **P5: Serial Transport & Fall Finish** *(Green)* | Serial Transport Architecture & Stream Framing | | | | | | | | | | | | | | | █ |
-| | Serial Virtual Port Loopback & Recovery Tests | | | | | | | | | | | | | | | █ |
+| **Break** | Thanksgiving Break (no scheduled work) | | | | | | | | | | | | ░ | | | |
+| **P4: Wire Protocol & UDP Prototype** *(Yellow)* | Wire Header Representation Clauses Layout | | | | | | | | | | | | | █ | | |
+| | Wire Framing & CRC-32 Unit Test Suite | | | | | | | | | | | | | █ | | |
+| | Loopback Transport & Bridge Tests | | | | | | | | | | | | | █ | | |
+| | GNAT.Sockets UDP Multicast Transport Tuning | | | | | | | | | | | | | | █ | |
+| | Bridge Egress & Ingress Task Integration | | | | | | | | | | | | | | █ | |
+| | Implement Cross-Process UDP Publish-Receive | | | | | | | | | | | | | | | █ |
+| | Headless Cross-Process CI Verification Test | | | | | | | | | | | | | | | █ |
+| | **Milestone 3 - Cross-Process UDP Demo** | | | | | | | | | | | | | | | ★ |
+| **P5: Serial Transport & Fall Finish** *(Green)* | Serial Transport Architecture & Stream Framing *(moved to Spring 2027)* | | | | | | | | | | | | | | | |
+| | Serial Virtual Port Loopback & Recovery Tests *(moved to Spring 2027)* | | | | | | | | | | | | | | | |
 | | **Milestone 4 - Design Review Presentation 2** | | | | | | | | | | | | | | | ★ |
+
+*Schedule change (11/30/2026): Week 12 (Nov 23 – Nov 29) was the Thanksgiving break, so Phase 4 and Milestone 3 moved one week later. Tasks 5.1 and 5.2 moved to Spring 2027 and will be scheduled in the end-of-fall re-plan. Design Review 2 stays on Dec 18, two days before Milestone 3.*
 
 ---
 
@@ -60,10 +63,10 @@
 | **W9** | Nov 02 – Nov 08 | Ring Buffer Drop-Oldest Verification & Property Tests | Tasks 3.1 & 3.2 Complete |
 | **W10** | Nov 09 – Nov 15 | Multi-Task Sustained Soak Stress Test & Jorvik Zero-Heap Audit | Tasks 3.3 & 3.4 Complete |
 | **W11** | Nov 16 – Nov 22 | Flight Telemetry Demo, Subscriber Lifecycle & Registry Lockdown, Release Tagging | **Milestone 2 (`v0.1.0-inproc`)** |
-| **W12** | Nov 23 – Nov 29 | 14-Byte Wire Header Representation Clauses, CRC-32 Tests & Loopback Bridge Tests | Tasks 4.1, 4.2 & 4.2b Complete |
-| **W13** | Nov 30 – Dec 06 | GNAT.Sockets UDP Multicast Tuning & Bridge Tasks Integration | Tasks 4.3 & 4.4 Complete |
-| **W14** | Dec 07 – Dec 13 | Cross-Process Dual-Terminal Publishing & Headless CI Testing | **Milestone 3 (UDP Demo)** |
-| **W15** | Dec 14 – Dec 20 | Serial UART Transport (COBS) & Virtual Port Loopback Tests | **Milestone 4 (Design Review 2)** |
+| **W12** | Nov 23 – Nov 29 | Thanksgiving Break (no scheduled work) | — |
+| **W13** | Nov 30 – Dec 06 | 14-Byte Wire Header Representation Clauses, CRC-32 Tests & Loopback Bridge Tests | Tasks 4.1, 4.2 & 4.2b Complete |
+| **W14** | Dec 07 – Dec 13 | GNAT.Sockets UDP Multicast Tuning & Bridge Tasks Integration | Tasks 4.3 & 4.4 Complete |
+| **W15** | Dec 14 – Dec 20 | Cross-Process Dual-Terminal Publishing & Headless CI Testing (serial UART transport moved to Spring 2027) | **Milestone 4 (Design Review 2, Dec 18)**, **Milestone 3 (UDP Demo, Dec 20)** |
 
 ---
 
@@ -98,18 +101,18 @@ gantt
     Subscriber Lifecycle & Registry Lockdown       :p3_7, 2026-11-16, 2026-11-22
     Milestone 2 - In-Process Backend Demo          :milestone, m2, 2026-11-22, 0d
 
-    section P4: Wire Protocol & UDP Prototype (Nov 23 - Dec 13)
-    Wire Header Representation Clauses Layout      :p4_1, 2026-11-23, 2026-11-29
-    Wire Framing & CRC-32 Unit Test Suite          :p4_2, 2026-11-23, 2026-11-29
-    Loopback Transport & Bridge Tests              :p4_2b, 2026-11-23, 2026-11-29
-    GNAT.Sockets UDP Multicast Transport Tuning    :p4_3, 2026-11-30, 2026-12-06
-    Bridge Egress & Ingress Task Integration       :p4_4, 2026-11-30, 2026-12-06
-    Implement Cross-Process UDP Publish-Receive    :p4_5, 2026-12-07, 2026-12-13
-    Headless Cross-Process CI Verification Test    :p4_6, 2026-12-07, 2026-12-13
-    Milestone 3 - Cross-Process UDP Demo           :milestone, m3, 2026-12-13, 0d
+    %% Week 12 (Nov 23 - Nov 29) was the Thanksgiving break: Phase 4 moved one week later (11/30/2026).
+    section P4: Wire Protocol & UDP Prototype (Nov 30 - Dec 20)
+    Wire Header Representation Clauses Layout      :p4_1, 2026-11-30, 2026-12-06
+    Wire Framing & CRC-32 Unit Test Suite          :p4_2, 2026-11-30, 2026-12-06
+    Loopback Transport & Bridge Tests              :done, p4_2b, 2026-11-30, 2026-12-06
+    GNAT.Sockets UDP Multicast Transport Tuning    :p4_3, 2026-12-07, 2026-12-13
+    Bridge Egress & Ingress Task Integration       :p4_4, 2026-12-07, 2026-12-13
+    Implement Cross-Process UDP Publish-Receive    :p4_5, 2026-12-14, 2026-12-20
+    Headless Cross-Process CI Verification Test    :p4_6, 2026-12-14, 2026-12-20
+    Milestone 3 - Cross-Process UDP Demo           :milestone, m3, 2026-12-20, 0d
 
-    section P5: Serial Transport & Fall Finish (Dec 14 - Dec 20)
-    Serial Transport Architecture & Stream Framing :p5_1, 2026-12-14, 2026-12-20
-    Serial Virtual Port Loopback & Recovery Tests  :p5_2, 2026-12-14, 2026-12-20
+    %% Tasks 5.1 and 5.2 (serial transport) moved to Spring 2027, dated in the end-of-fall re-plan.
+    section P5: Fall Finish (Dec 14 - Dec 18)
     Milestone 4 - Design Review Presentation 2     :milestone, m4, 2026-12-18, 0d
 ```
