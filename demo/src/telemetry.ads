@@ -17,6 +17,7 @@ package Telemetry is
       Temperature : Float;
    end record
      with Size                 => 72,
+          Alignment            => 1,  --  overlaid at payload offset 14
           Bit_Order            => System.High_Order_First,
           Scalar_Storage_Order => System.High_Order_First;
    --  Network byte order by declaration, so the codec is an overlay.
@@ -25,6 +26,13 @@ package Telemetry is
       Sequence    at 1 range 0 .. 31;
       Temperature at 5 range 0 .. 31;
    end record;
+
+   --  Telemetry.Codecs overlays Reading on the frame payload, which
+   --  starts at byte 14 of a frame: it must be readable at any byte.
+   pragma Compile_Time_Error
+     (Reading'Size /= 72, "Reading must stay 9 bytes (72 bits) on the wire");
+   pragma Compile_Time_Error
+     (Reading'Alignment /= 1, "Reading must have alignment 1: it is overlaid at any byte");
 
    type Command_Kind is (Start, Stop, Reset);
    type Command is record

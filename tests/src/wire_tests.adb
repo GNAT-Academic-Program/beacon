@@ -33,6 +33,7 @@ begin
    Put_Line ("Beacon.Wire tests");
 
    Check (Header'Size = Header_Length * 8, "header is exactly 14 bytes");
+   Check (Header'Alignment = 1, "header alignment is 1 (safe to overlay at any byte)");
 
    declare
       V : constant Byte_Array (1 .. 9) :=
