@@ -19,13 +19,36 @@ jobs:
           cd tests
           alr -n build
           ./bin/queue_tests
+          ./bin/queue_property_tests
           ./bin/topic_tests
+          ./bin/topic_timed_tests
           ./bin/wire_tests
+      - name: Bridge over the in-memory loopback transport (Task 4.2b)
+        # Egress and ingress in one process, no sockets: exact counters,
+        # malformed frames, sequence gaps, and a transport that fails.
+        run: |
+          cd tests
+          ./bin/bridge_tests
+      - name: Jorvik profile and zero-heap check of the core (Task 3.4)
+        # Builds src/ (no src/net/, no Beacon.Topic.Timed) and an instance of
+        # Beacon.Topic under pragma Profile (Jorvik) with No_Allocators,
+        # No_Implicit_Heap_Allocations and No_Secondary_Stack, then runs it.
+        run: |
+          alr -n exec -- gprbuild -P jorvik/jorvik.gpr
+          ./jorvik/bin/jorvik_check
+      - name: Multi-task soak of Beacon.Topic (1 kHz for 10 s, then two concurrent floods)
+        run: |
+          cd tests
+          ./bin/topic_soak_tests
       - name: In-process demo (reliable never drops, best-effort keeps newest)
         run: |
           cd demo
           alr -n build
           ./bin/inproc_demo
+      - name: Telemetry codec tests (Task 4.2)
+        run: |
+          cd demo
+          ./bin/codec_tests
       - name: UDP demo, two processes on loopback
         run: |
           cd demo
@@ -35,7 +58,7 @@ jobs:
           wait
           cat sub.log
           grep -q "done, 200 readings" sub.log
-      - name: SPARK flow analysis
+      - name: SPARK proof of Beacon.Queue (flow + proof, every Depth)
         run: |
           alr -n with gnatprove
-          alr -n exec -- gnatprove -P beacon.gpr --mode=flow --checks-as-errors=on
+          alr -n exec -- gnatprove -P prove/prove.gpr -XBEACON_NETWORK=no --mode=all

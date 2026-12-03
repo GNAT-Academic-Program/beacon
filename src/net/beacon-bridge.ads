@@ -22,9 +22,9 @@
 --  record with a representation clause (design rule 6), not hand-packing.
 --
 --  One egress and one ingress per instantiation, each a task started
---  on demand. Stop asks both to finish; they exit after their current
---  Receive returns (Ingress polls with a 100 ms timeout, Egress after
---  the next local message, so publish one or accept the delay).
+--  on demand. Stop asks both to finish; they exit at their next poll
+--  (Ingress polls the transport with a 100 ms timeout, Egress polls its
+--  local subscriber every 1 ms).
 
 with Beacon.Topic;
 with Beacon.Wire;
@@ -44,25 +44,29 @@ generic
 package Beacon.Bridge is
 
    --  Forward local publications to T. Registers a local Subscriber in
-   --  Mode; counts toward Max_Subscribers.
+   --  Mode before it returns; counts toward Max_Subscribers. Call it
+   --  before the first local Publish, like any Create_Subscriber.
    procedure Start_Egress
      (T    : not null access Transport.Transport'Class;
       Mode : Delivery_Mode)
-     with Pre => Local.Subscriber_Count < Local.Max_Subscribers;
+     with Pre => not Local.Is_Locked
+                 and then Local.Subscriber_Count < Local.Max_Subscribers;
 
    --  Publish frames arriving on T (with matching Topic_Id) locally.
-   --  Takes the local Publisher slot.
+   --  Takes the local Publisher slot before it returns.
    procedure Start_Ingress
      (T : not null access Transport.Transport'Class)
      with Pre => not Local.Has_Publisher;
 
    procedure Stop;
 
-   --  Frames received with a bad status or a foreign Topic_Id.
+   --  Frames received with a bad status or a foreign Topic_Id, or whose
+   --  payload Deserialize refused.
    function Rejected_Frames return Natural;
 
-   --  Ingress frames whose Sequence was not previous + 1. This is the
-   --  "how lossy is UDP really" number for the report.
+   --  Ingress frames whose Sequence was not previous + 1, where previous
+   --  is the last frame with a good status and this Topic_Id. This is
+   --  the "how lossy is UDP really" number for the report.
    function Sequence_Gaps return Natural;
 
 end Beacon.Bridge;

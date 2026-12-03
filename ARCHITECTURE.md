@@ -36,8 +36,18 @@ but with more friction.
 
 `Empty_Queue` is the only well-formed initial value. `Buffer` is left
 uninitialized on purpose (`Element_Type` may have no default); only
-slots between `Head` and `Tail` are ever read. The proof will need
-`Relaxed_Initialization` on `Buffer` to say that precisely.
+slots between `Head` and `Tail` are ever read. The buffer's array type
+carries `Relaxed_Initialization`, and the type invariant says exactly
+that: `Tail = (Head + Fill) mod Depth`, and the `Fill` slots starting at
+`Head` are initialized. Index arithmetic goes through `Add`, which wraps
+without the intermediate overflow `(Head + Fill) mod Depth` would hit
+when `Depth` is near `Positive'Last`.
+
+GNATprove does not analyze a generic, only its instances. `prove/`
+instantiates `Beacon.Queue` with a `Depth` whose value is hidden from
+the prover, so `gnatprove -P prove/prove.gpr --mode=all` proves the
+queue for every `Depth` (71 checks, all proved; run in CI). FIFO order
+of the elements is covered by `queue_tests`, not by the proof.
 
 ## Delivery modes
 
@@ -63,8 +73,16 @@ A fixed array of `Max_Subscribers` access values, filled by
 `Create_Subscriber` with `S'Unchecked_Access`. Not protected: register
 at startup, before any `Publish`, from one task. The in-process demo
 shows the failure when this is ignored (tasks activating before `main`
-registers) and the cure (a `Go` entry). Whether to make registration
-protected is a Week 4 decision.
+registers) and the cure (a `Go` entry).
+
+Lockdown (FR-07, Task 3.7): the first `Publish` or `Try_Publish` sets
+an atomic `Locked` flag that never clears. `Create_Subscriber` and
+`Delete_Subscriber` require `not Is_Locked`, so the table is static
+while messages flow. `Delete_Subscriber` shifts the later entries up
+one place to keep registration order. The lock detects a late
+registration; it does not make registering from another task safe.
+`Beacon.Topic` sets `Assertion_Policy (Pre => Check)` inside the
+generic, so its preconditions hold in builds without `-gnata`.
 
 ## Wire
 
@@ -96,10 +114,16 @@ writing that down properly.
 ## Transport
 
 `Transport` is a limited interface with `Send` and `Receive (Timeout)`.
-UDP is the one implementation. Conversion between `Wire.Byte_Array`
-and `Stream_Element_Array` is an `Unchecked_Conversion` on same-sized
-arrays, in one place. A loopback in-memory transport for tests is a
-good first addition; a serial one is milestone 5.
+UDP multicast is the one network implementation. In UDP, conversion
+between `Wire.Byte_Array` and `Stream_Element_Array` is an
+`Unchecked_Conversion` on same-sized arrays, in one place. A serial
+transport is milestone 5.
+
+`Beacon.Transport.Loopback` is a bounded in-memory frame queue for
+one process (Task 4.2b). `bridge_tests` runs egress and ingress over
+it, so the bridge counters are exact and need no sockets. A full
+loopback drops the new frame and counts it, as a full socket buffer
+would; `Send` never blocks.
 
 ## Codecs
 
@@ -118,6 +142,15 @@ representation clause.
   no ownership.
 - Retransmission. A reliable transport over UDP is a project in itself;
   do the honest measurement first.
-- An embedded network transport. `BEACON_NETWORK=no` gives the core
-  on any runtime with protected entries (light tasking or full). ZFP
-  cannot host `Beacon.Topic`; use `Beacon.Queue` directly there.
+- An embedded network transport. `BEACON_NETWORK=no` gives the core,
+  which needs a tasking runtime. Jorvik is the supported light-tasking
+  profile: CI builds and runs an instance of `Beacon.Topic` under
+  `pragma Profile (Jorvik)` with no allocators and no secondary stack
+  (`jorvik/jorvik.gpr`, Task 3.4). The check runs on the native
+  runtime; it has not been run on an embedded Jorvik runtime.
+- A `Receive` with a timeout in the core. It needs a `select ... or
+  delay`, which Jorvik forbids (`No_Select_Statements`), so it lives in
+  the child package `Beacon.Topic.Timed`, for full runtimes only.
+- Ravenscar. The protected queue has two entries (`Push` and `Pop`) and
+  Ravenscar allows one per protected object.
+- ZFP support for `Beacon.Topic`. Use `Beacon.Queue` directly there.

@@ -37,6 +37,10 @@ package Beacon.Wire is
    type Length_Type    is range 0 .. Max_Payload with Size => 16;
    type Checksum_Type  is mod 2 ** 32 with Size => 32;
 
+   --  Alignment 1: Header is overlaid on Byte_Array slices, which can
+   --  start at any byte. Without it GNAT gives Header alignment 4 and may
+   --  emit aligned 4-byte loads, which fault or misread on targets that
+   --  require aligned access (Task 4.1, 11/06 code review).
    type Header is record
       Magic    : Interfaces.Unsigned_16;
       Topic    : Topic_Id_Type;
@@ -45,6 +49,7 @@ package Beacon.Wire is
       Checksum : Checksum_Type;
    end record
      with Size                 => Header_Length * 8,
+          Alignment            => 1,
           Bit_Order            => System.High_Order_First,
           Scalar_Storage_Order => System.High_Order_First;
 
@@ -55,6 +60,13 @@ package Beacon.Wire is
       Length   at 8  range 0 .. 15;
       Checksum at 10 range 0 .. 31;
    end record;
+
+   --  The wire format and the overlay both depend on these. Break either
+   --  and the build stops here, on every target.
+   pragma Compile_Time_Error
+     (Header'Size /= 112, "Header must stay 14 bytes (112 bits) on the wire");
+   pragma Compile_Time_Error
+     (Header'Alignment /= 1, "Header must have alignment 1: it is overlaid at any byte");
 
    type Decode_Status is
      (Ok,

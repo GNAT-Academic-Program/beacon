@@ -1,0 +1,106 @@
+gantt
+    title Beacon: Typed Publish-Subscribe Messaging (Actual Progress as of 11/06, Week 9)
+    dateFormat  YYYY-MM-DD
+    axisFormat  %b %d
+    tickInterval 1week
+
+    %% =========================================================================
+    %% FALL 2026: ENVIRONMENT, IN-PROCESS CORE & TRANSPORTS (Sep 07 - Dec 20, 2026)
+    %% =========================================================================
+
+    section P1: Environment & Design (Sep 07 - Oct 18)
+    Toolchain Setup & Build Verification          :done, p1_1, 2026-09-28, 2026-10-04
+    Audit Seed Repository                          :done, p1_2, 2026-09-28, 2026-10-11
+    Resolve Open Design Decisions                  :done, p1_3, 2026-10-05, 2026-10-18
+
+    section P2: Timed Receive & Presentation (Oct 19 - Nov 01)
+    Implement Timed Receive in Topic Body          :done, p2_1, 2026-10-19, 7d
+    Timed Receive Unit Tests & Timeout Checks      :done, p2_2, 2026-10-19, 7d
+    Milestone 1 - Design Review Presentation 1     :milestone, m1, 2026-10-22, 0d
+    Harden Protected Queue Entry Barriers          :done, p2_3, 2026-10-26, 7d
+    Implement Multi-Task Blocking-Publish Test     :active, p2_4, 2026-10-26, 7d
+
+    section P3: In-Process Soak & Demo Release (Nov 02 - Nov 22)
+    Verify Best-Effort Drop-Oldest                 :done, p3_1, 2026-11-02, 7d
+    Drop-Oldest Invariant & Property Tests         :active, p3_2, 2026-11-02, 7d
+    Current Date (November 06, 2026)               :milestone, today, 2026-11-06, 0d
+    Multi-Task Sustained Soak Stress Test          :p3_3, 2026-11-09, 7d
+    Zero-Heap & Embedded Jorvik Audit              :p3_4, 2026-11-09, 7d
+    Expand Flight Telemetry Demo                   :p3_5, 2026-11-16, 7d
+    Tag In-Process Release v0.1.0-inproc           :p3_6, 2026-11-16, 7d
+    Subscriber Lifecycle & Registry Lockdown       :p3_7, 2026-11-16, 7d
+    Milestone 2 - In-Process Backend Demo          :milestone, m2, 2026-11-22, 0d
+
+    %% Week 12 (Nov 23 - Nov 29) was the Thanksgiving break: Phase 4 moved one week later (11/30/2026).
+    section P4: Wire Protocol & UDP Prototype (Nov 30 - Dec 20)
+    Wire Header Representation Clauses Layout      :p4_1, 2026-11-30, 7d
+    Wire Framing & CRC-32 Unit Test Suite          :p4_2, 2026-11-30, 7d
+    Loopback Transport & Bridge Tests              :done, p4_2b, 2026-11-30, 7d
+    GNAT.Sockets UDP Multicast Transport Tuning    :p4_3, 2026-12-07, 7d
+    Bridge Egress & Ingress Task Integration       :p4_4, 2026-12-07, 7d
+    Implement Cross-Process UDP Publish-Receive    :p4_5, 2026-12-14, 7d
+    Headless Cross-Process CI Verification Test    :p4_6, 2026-12-14, 7d
+    Milestone 3 - Cross-Process UDP Demo           :milestone, m3, 2026-12-20, 0d
+
+    %% Tasks 5.1 and 5.2 (serial transport) moved to Spring 2027 on 11/30/2026.
+    %% They are dated in the end-of-fall re-plan, with the P6.2 re-scope.
+    section P5: Fall Finish (Dec 14 - Dec 18)
+    Milestone 4 - Design Review Presentation 2     :milestone, m4, 2026-12-18, 0d
+
+    %% =========================================================================
+    %% WINTER BREAK: DECEMBER 20, 2026 - JANUARY 4, 2027 (RECESS)
+    %% =========================================================================
+
+    %% =========================================================================
+    %% PHASE 6 (SPRING 2027): SPARK SILVER PROOF & ALIRE DISTRIBUTION
+    %% PRE-BREAK SPRINT: DISTRIBUTED DEMO & PROOF (Jan 04 - Mar 14, 2027)
+    %% =========================================================================
+
+    section P6.1: Distributed Demo & Hardening (Jan 04 - Jan 31)
+    W16 Multi-Publisher Sequence Gap Tracking Bridge   :w16_1, 2027-01-04, 7d
+    W16 Sensor Nodes 1 and 2 Distributed Setup        :w16_2, 2027-01-04, 7d
+    W17 Telemetry & Ground Station Live Dashboard      :w17_1, 2027-01-11, 7d
+    W17 Cross-Process Sequence Gap & Loss Display      :w17_2, 2027-01-11, 7d
+    W18 Cross-Platform Builds Linux and Windows        :w18_1, 2027-01-18, 7d
+    W18 Multi-Transport Dynamic Switch UDP and Serial  :w18_2, 2027-01-18, 7d
+    W19 Sustained Multi-Node Distributed Soak Test     :w19_1, 2027-01-25, 7d
+    Milestone 5 - Full Distributed System Signoff      :milestone, m5, 2027-01-31, 0d
+
+    section P6.2: SPARK Silver Proof & Dev Finish (Feb 01 - Mar 14)
+    W20 SPARK Annotations & Relaxed_Initialization     :w20_1, 2027-02-01, 7d
+    W20 Formal Contracts on Push, Pop, and Ring Index  :w20_2, 2027-02-01, 7d
+    W21 GNATprove Silver Proof Index & Bounds Safety   :w21_1, 2027-02-08, 7d
+    W21 Automated SPARK Proof CI Workflow Setup        :w21_2, 2027-02-08, 7d
+    W22 GNATprove Proof of Drop-Oldest Preservation    :w22_1, 2027-02-15, 7d
+    W22 Discharge 100% Silver Verification Conditions  :w22_2, 2027-02-15, 7d
+    W23 Node Failover & Network Reconnect Hardening    :w23_1, 2027-02-22, 7d
+    W23 Pre-Release Memory & Zero-Leak Profiling       :w23_2, 2027-02-22, 7d
+    W24 Comprehensive Bug Squashing & Interface Polish :w24_1, 2027-03-01, 7d
+    W25 Full System Integration & Feature Freeze Demo  :w25_1, 2027-03-08, 7d
+    Milestone 6 - Pre-Spring Break Code Freeze Signoff :milestone, m6, 2027-03-14, 0d
+
+    %% =========================================================================
+    %% SPRING BREAK: MARCH 15 - MARCH 21, 2027 (CODE FREEZE)
+    %% =========================================================================
+
+    %% =========================================================================
+    %% POST-SPRING BREAK: TESTING, PACKAGING & DEFENSE (Mar 22 - Apr 12, 2027)
+    %% =========================================================================
+
+    section P6.3: Benchmarking & Loss Profiling (Mar 22 - Mar 28)
+    W26 Microbenchmark Suite Latency & Jitter          :w26_1, 2027-03-22, 7d
+    W26 Real Physical LAN Multicast Loss Profiling     :w26_2, 2027-03-22, 7d
+    W26 Protected Queue Lock Contention Analysis       :w26_3, 2027-03-22, 7d
+
+    section P6.4: Packaging & DDS Comparative Paper (Mar 29 - Apr 04)
+    W27 Alire Manifest adacore_beacon Packaging        :w27_1, 2027-03-29, 7d
+    W27 Clean-Room Standalone Crate Verification       :w27_2, 2027-03-29, 7d
+    W27 Complete DDS vs Beacon Comparative Whitepaper  :w27_3, 2027-03-29, 7d
+    W27 Comprehensive API Reference & Quickstart Guide :w27_4, 2027-03-29, 7d
+    Milestone 7 - Packaging & Whitepaper Signoff       :milestone, m7, 2027-04-04, 0d
+
+    section P6.5: Final Defense & Alire Publish (Apr 05 - Apr 12)
+    W28 Multi-Laptop Live Demonstration Rehearsal      :w28_1, 2027-04-05, 7d
+    W28 Submit adacore_beacon to Alire Community Index :w28_2, 2027-04-05, 7d
+    W28 Finalize Capstone Defense Slides & Poster      :w28_3, 2027-04-05, 7d
+    Milestone 8 - Senior Capstone Final Defense        :milestone, m8, 2027-04-12, 0d
